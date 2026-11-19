@@ -1,0 +1,242 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0a0a0f;
+    background-image: radial-gradient(circle at 15% 5%, rgba(159, 238, 0, 0.08), transparent 35%),
+                      radial-gradient(circle at 85% 95%, rgba(159, 238, 0, 0.05), transparent 40%);
+    color: #f2f2f7;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 24px 0;
+}
+
+/* ——— Главная карточка результата ——— */
+
+.current-workout {
+    display: flex;
+    position: relative;
+    background-image: url('https://i.ibb.co/8L7TThxJ/istockphoto-576936648-612x612.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 428px;
+    height: 380px;
+    margin-left: 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(159, 238, 0, 0.3);
+    box-shadow: 0 0 40px rgba(159, 238, 0, 0.12), 0 16px 50px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+/* Тёмная вуаль поверх фото, чтобы текст всегда читался */
+
+.current-workout::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 15, 0.35), rgba(10, 10, 15, 0.75));
+}
+
+.current-workout__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.current-workout__label {
+    font-size: 24px;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.current-workout__value {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-size: 72px;
+    margin: 0;
+    color: #9FEE00;
+    font-weight: 700;
+    text-shadow: 0 0 24px rgba(159, 238, 0, 0.8), 0 0 70px rgba(159, 238, 0, 0.35);
+    animation: resultGlow 2s ease-in-out infinite;
+}
+
+@keyframes resultGlow {
+    0%, 100% {
+        text-shadow: 0 0 24px rgba(159, 238, 0, 0.8), 0 0 70px rgba(159, 238, 0, 0.35);
+    }
+    50% {
+        text-shadow: 0 0 36px rgba(159, 238, 0, 1), 0 0 90px rgba(159, 238, 0, 0.5);
+    }
+}
+
+/* ——— Блок времени и калорий ——— */
+
+.train-data {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 30px;
+    width: 428px;
+    padding: 20px;
+    margin-top: 60px;
+    margin-left: 20px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+.train-data__row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(159, 238, 0, 0.18);
+    border-radius: 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 14px rgba(159, 238, 0, 0.08);
+    transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+}
+
+.train-data__row:last-of-type {
+    margin-bottom: 0;
+}
+
+.train-data__label {
+    margin: 0;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: #f2f2f7;
+    text-shadow: 0 0 10px rgba(159, 238, 0, 0.25);
+}
+
+.train-data__icon {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background-color: #9FEE00;
+    border-radius: 12px;
+    object-fit: contain;
+    margin: 0;
+    box-shadow: 0 0 16px rgba(159, 238, 0, 0.4);
+    transition: transform 0.25s ease;
+}
+
+.train-data__row:hover {
+    background: rgba(159, 238, 0, 0.08);
+    border-color: rgba(159, 238, 0, 0.5);
+    box-shadow: 0 0 24px rgba(159, 238, 0, 0.2);
+}
+
+.train-data__row:hover .train-data__icon {
+    transform: scale(1.1);
+}
+
+/* ——— Кнопки ——— */
+
+.btn,
+.btn_start,
+.create__prog {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 60px;
+    background-color: #9FEE00;
+    border: none;
+    border-radius: 40px;
+    margin-left: 20px;
+    margin-top: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #0a0a0f;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(159, 238, 0, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn_start:hover,
+.create__prog:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 48px rgba(159, 238, 0, 0.75);
+}
+
+.btn:active,
+.btn_start:active,
+.create__prog:active {
+    transform: scale(0.98);
+}
+
+.finish_btns {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+/* ——— Адаптив ——— */
+
+@media (min-width: 769px) {
+
+    body {
+        padding: 40px 60px;
+    }
+
+    .current-workout {
+        max-width: 900px;
+        width: auto;
+        height: 300px;
+        margin-left: 0;
+    }
+
+    .current-workout__label {
+        font-size: 28px;
+    }
+
+    .current-workout__value {
+        font-size: 84px;
+    }
+
+    .train-data {
+        width: auto;
+        max-width: 900px;
+        padding: 32px;
+        margin-left: 0;
+    }
+
+    .train-data__row {
+        gap: 16px;
+        padding: 16px 18px;
+    }
+
+    .train-data__icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .btn,
+    .create__prog,
+    .btn_start {
+        width: 300px;
+        height: 70px;
+        margin-left: 0;
+        margin-top: 40px;
+        font-size: 20px;
+        padding: 9px;
+    }
+}

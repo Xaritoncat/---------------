@@ -1,0 +1,238 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0a0a0f;
+    background-image: radial-gradient(circle at 15% 10%, rgba(159, 238, 0, 0.08), transparent 35%),
+                      radial-gradient(circle at 85% 90%, rgba(159, 238, 0, 0.05), transparent 40%);
+    color: #f2f2f7;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* ——— Фото ——— */
+
+.sport_photo {
+    width: 15%;
+    height: 25%;
+    border-radius: 30px;
+    margin-left: 20px;
+    border: 1px solid rgba(159, 238, 0, 0.3);
+    box-shadow: 0 0 30px rgba(159, 238, 0, 0.15), 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ——— Таймер: главный герой страницы ——— */
+
+.timer {
+    display: flex;
+    gap: 10px;
+    position: absolute;
+    top: 60px;
+    right: 60px;
+    margin: 0;
+    font-size: 28px;
+}
+
+.timer__btn--start,
+.timer__btn--stop,
+.timer__btn--del {
+    background: linear-gradient(135deg, #B4FF33 0%, #7ACC00 100%);
+    width: 80px;
+    height: 45px;
+    border-radius: 20px;
+    font-size: 18px;
+    border: none;
+    color: #0a0a0f;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.this__timer {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #9FEE00;
+    text-shadow: 0 0 20px rgba(159, 238, 0, 0.7), 0 0 60px rgba(159, 238, 0, 0.3);
+    padding: 10px 24px;
+    border: 1px solid rgba(159, 238, 0, 0.35);
+    border-radius: 20px;
+    background: rgba(159, 238, 0, 0.05);
+    box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.08);
+    animation: timerGlow 2s ease-in-out infinite;
+}
+
+@keyframes timerGlow {
+    0%, 100% {
+        box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.08), 0 0 20px rgba(159, 238, 0, 0.2);
+    }
+    50% {
+        box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.12), 0 0 44px rgba(159, 238, 0, 0.45);
+    }
+}
+
+/* ——— Текст и счётчик ——— */
+
+.txt {
+    margin-left: 20px;
+    margin-top: 40px;
+}
+
+.txt > p {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 420px;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.counter__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    width: 50px;
+    height: 50px;
+    background-color: #9FEE00;
+    border-radius: 50%;
+    font-size: 24px;
+    padding: 0;
+    font-weight: 700;
+    color: #0a0a0f;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(159, 238, 0, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.counter__btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(159, 238, 0, 0.65);
+}
+
+.counter__btn:active {
+    transform: scale(0.95);
+}
+
+.counter__btn--minus:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.counter__value {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #9FEE00;
+    text-shadow: 0 0 16px rgba(159, 238, 0, 0.6);
+    min-width: 80px;
+    text-align: center;
+}
+
+/* ——— Кнопка Finish ——— */
+
+.finish {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 60px;
+    margin-top: 30px;
+    margin-left: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: none;
+    outline: none;
+    border-radius: 30px;
+    background-color: #FF3B30;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(255, 59, 48, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.finish:hover {
+    background-color: #E6342A;
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(255, 59, 48, 0.6);
+}
+
+.finish:active {
+    transform: scale(0.98);
+}
+
+/* ——— Адаптив ——— */
+
+@media (min-width: 769px) {
+
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 60px;
+    }
+
+    .sport_photo {
+        width: 200px;
+        height: auto;
+        margin-left: 0;
+    }
+
+    .timer {
+        top: 40px;
+        right: 60px;
+    }
+
+    .txt {
+        margin-left: 0;
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .txt > p {
+        max-width: none;
+    }
+
+    .counter {
+        justify-content: center;
+        gap: 40px;
+        margin-top: 60px;
+    }
+
+    .counter__btn {
+        width: 70px;
+        height: 70px;
+        font-size: 32px;
+    }
+
+    .counter__value {
+        font-size: 88px;
+        min-width: 140px;
+        text-shadow: 0 0 24px rgba(159, 238, 0, 0.7), 0 0 70px rgba(159, 238, 0, 0.3);
+    }
+
+    .finish {
+        width: 280px;
+        height: 70px;
+        margin-top: 40px;
+        margin-left: 0;
+        font-size: 18px;
+    }
+}
