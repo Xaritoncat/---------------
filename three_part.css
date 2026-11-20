@@ -11,76 +11,75 @@ body {
     color: #f2f2f7;
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Центрируем по горизонтали */
+    justify-content: center; /* Центрируем по вертикали на ПК */
     padding: 20px;
-    position: relative;
+}
+
+/* ——— Обёртки ——— */
+
+.all_place {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 500px; /* Ограничиваем ширину на ПК */
+}
+
+.place1 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
 }
 
 /* ——— Фото ——— */
 
 .sport_photo {
-    width: 15%;
-    height: 25%;
-    border-radius: 30px;
-    margin-left: 20px;
+    width: 130px;
+    height: auto;
+    border-radius: 24px;
     border: 1px solid rgba(159, 238, 0, 0.3);
     box-shadow: 0 0 30px rgba(159, 238, 0, 0.15), 0 8px 40px rgba(0, 0, 0, 0.6);
 }
 
-/* ——— Таймер: главный герой страницы ——— */
+/* ——— Таймер ——— */
 
 .timer {
     display: flex;
     gap: 10px;
-    position: absolute;
-    top: 60px;
-    right: 60px;
-    margin: 0;
-    font-size: 28px;
-}
-
-.timer__btn--start,
-.timer__btn--stop,
-.timer__btn--del {
-    background: linear-gradient(135deg, #B4FF33 0%, #7ACC00 100%);
-    width: 80px;
-    height: 45px;
-    border-radius: 20px;
-    font-size: 18px;
-    border: none;
-    color: #0a0a0f;
-    font-weight: 700;
-    cursor: pointer;
 }
 
 .this__timer {
     font-family: 'Orbitron', 'Inter', sans-serif;
-    font-size: 56px;
+    font-size: 40px;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     color: #9FEE00;
     text-shadow: 0 0 20px rgba(159, 238, 0, 0.7), 0 0 60px rgba(159, 238, 0, 0.3);
-    padding: 10px 24px;
+    padding: 8px 18px;
     border: 1px solid rgba(159, 238, 0, 0.35);
-    border-radius: 20px;
+    border-radius: 18px;
     background: rgba(159, 238, 0, 0.05);
     box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.08);
     animation: timerGlow 2s ease-in-out infinite;
 }
 
 @keyframes timerGlow {
-    0%, 100% {
-        box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.08), 0 0 20px rgba(159, 238, 0, 0.2);
-    }
-    50% {
-        box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.12), 0 0 44px rgba(159, 238, 0, 0.45);
-    }
+    0%, 100% { box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.08), 0 0 20px rgba(159, 238, 0, 0.2); }
+    50% { box-shadow: inset 0 0 30px rgba(159, 238, 0, 0.12), 0 0 44px rgba(159, 238, 0, 0.45); }
 }
 
 /* ——— Текст и счётчик ——— */
 
 .txt {
-    margin-left: 20px;
     margin-top: 40px;
+    text-align: center;
+    width: 100%;
 }
 
 .txt > p {
@@ -89,13 +88,15 @@ body {
     letter-spacing: 1px;
     color: rgba(255, 255, 255, 0.85);
     max-width: 420px;
+    margin: 0 auto;
 }
 
 .counter {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 20px;
-    margin-top: 40px;
+    margin-top: 32px;
 }
 
 .counter__btn {
@@ -109,7 +110,6 @@ body {
     background-color: #9FEE00;
     border-radius: 50%;
     font-size: 24px;
-    padding: 0;
     font-weight: 700;
     color: #0a0a0f;
     cursor: pointer;
@@ -138,7 +138,7 @@ body {
     font-size: 48px;
     font-weight: 700;
     color: #9FEE00;
-    text-shadow: 0 0 16px rgba(159, 238, 0, 0.6);
+    text-shadow: 0 0 16px rgba(159, 238, 0.6);
     min-width: 80px;
     text-align: center;
 }
@@ -146,13 +146,14 @@ body {
 /* ——— Кнопка Finish ——— */
 
 .finish {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 150px;
-    height: 60px;
-    margin-top: 30px;
-    margin-left: 20px;
+    width: 100%;
+    max-width: 260px;
+    min-height: 56px;
+    margin-top: 40px;
+    padding: 12px 20px;
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -177,62 +178,58 @@ body {
     transform: scale(0.98);
 }
 
-/* ——— Адаптив ——— */
+/* ——— МОБИЛЬНАЯ ВЕРСИЯ (ГЛАВНЫЙ ФИКС) ——— */
 
-@media (min-width: 769px) {
-
+@media (max-width: 600px) {
     body {
-        display: flex;
+        /* Убираем центрирование по вертикали, чтобы ничего не обрезалось */
+        justify-content: flex-start; 
+        padding: 24px 16px;
+    }
+
+    .place1 {
+        /* На телефоне фото и таймер в колонку */
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 40px 60px;
+        gap: 16px;
     }
 
     .sport_photo {
-        width: 200px;
-        height: auto;
-        margin-left: 0;
+        width: 100px; /* Уменьшаем фото, чтобы не занимало пол экрана */
     }
 
-    .timer {
-        top: 40px;
-        right: 60px;
+    .this__timer {
+        font-size: 28px; /* Уменьшаем таймер */
+        padding: 6px 14px;
     }
 
     .txt {
-        margin-left: 0;
-        margin-top: 40px;
-        text-align: center;
+        margin-top: 32px;
     }
 
     .txt > p {
-        max-width: none;
+        font-size: 15px; /* Чуть меньше текст */
+        padding: 0 10px;
     }
 
     .counter {
-        justify-content: center;
-        gap: 40px;
-        margin-top: 60px;
+        gap: 12px;
+        margin-top: 24px;
     }
 
     .counter__btn {
-        width: 70px;
-        height: 70px;
-        font-size: 32px;
+        width: 48px; /* Удобный размер для пальца */
+        height: 48px;
+        font-size: 22px;
     }
 
     .counter__value {
-        font-size: 88px;
-        min-width: 140px;
-        text-shadow: 0 0 24px rgba(159, 238, 0, 0.7), 0 0 70px rgba(159, 238, 0, 0.3);
+        font-size: 40px;
+        min-width: 60px;
     }
 
     .finish {
-        width: 280px;
-        height: 70px;
-        margin-top: 40px;
-        margin-left: 0;
-        font-size: 18px;
+        max-width: 100%; /* Кнопка на всю ширину */
+        min-height: 52px;
+        margin-top: 36px;
     }
 }

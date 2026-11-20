@@ -265,94 +265,80 @@ body {
 
 /* ——— Адаптив ——— */
 
-@media (min-width: 769px) {
-
-    body {
-        padding: 40px 60px;
-    }
+@media (max-width: 480px) {
 
     .greeting {
         width: auto;
-        max-width: 900px;
-        margin-left: 0;
-        margin-right: 0;
-        gap: 24px;
-        padding: 28px;
-        align-items: center;
+        gap: 16px;
+        margin-left: 16px;
+        margin-right: 16px;
+        padding: 16px;
     }
 
-    .greeting__user {
-        flex: 1;
+    .greeting__name {
+        font-size: 21px;
     }
 
     .greeting__notif {
-        margin-top: 0;
-        width: 32px;
-        height: 32px;
+        margin-top: 24px;
+    }
+
+    .training > p {
+        margin: 32px 16px 14px;
     }
 
     .day1,
     .day2,
     .day3 {
         width: auto;
-        max-width: 900px;
-        margin: 0 0 14px;
-    }
-
-    .training > p {
-        margin: 60px 0 16px;
-    }
-
-    .modes {
-        padding: 0;
-        gap: 24px;
-        margin-top: 60px;
-    }
-
-    .modes__item {
-        flex: 1;
-        width: auto;
-        height: 300px;
-    }
-
-    .results {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
+        margin: 0 16px 12px;
+        padding: 16px;
+        font-size: 17px;
     }
 
     .results__card {
         width: auto;
-        margin-left: 0;
+        margin-left: 16px;
+        margin-right: 16px;
     }
 
-    .results__card:first-child {
-        margin-top: 0;
+    .results__row {
+        gap: 16px;
+        flex-wrap: wrap;
     }
 
+    .results__indicators {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    /* кнопка растягивается на ширину экрана минус отступы — тексту всегда есть место */
     .btn {
-        width: 300px;
-        height: 70px;
-        margin-left: 0;
-        margin-top: 40px;
-        font-size: 20px;
+        width: calc(100% - 32px);
+        max-width: 320px;
+        margin-left: 16px;
     }
 
     .navbar {
         width: auto;
-        margin-left: 0;
-        margin-top: 40px;
-        justify-content: center;
-        gap: 80px;
+        margin: 50px 16px 0;
+        justify-content: space-between;
+        padding: 10px 8px;
     }
 
-    .navbar__icon {
-        width: 32px;
-        height: 32px;
+    .modes__item {
+        width: auto;
+        min-height: 200px;
     }
+}
 
-    .navbar__label {
-        font-size: 14px;
+/* совсем узкие экраны (iPhone SE, старые модели) */
+@media (max-width: 360px) {
+    .greeting__name,
+    .results__title {
+        font-size: 19px;
     }
-
+    .day1, .day2, .day3 {
+        font-size: 15px;
+    }
 }

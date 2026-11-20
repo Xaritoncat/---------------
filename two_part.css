@@ -191,52 +191,60 @@ body {
 
 /* ——— Адаптив ——— */
 
-@media (min-width: 769px) {
-
-    body {
-        padding: 40px 60px;
-    }
+@media (max-width: 480px) {
 
     .current-workout {
-        max-width: 900px;
         width: auto;
-        height: 300px;
-        margin-left: 0;
+        margin-left: 16px;
+        margin-right: 16px;
+        height: 320px;
     }
 
     .current-workout__label {
-        font-size: 28px;
+        font-size: 20px;
+        letter-spacing: 1px;
+        padding: 0 12px;
     }
 
     .current-workout__value {
-        font-size: 84px;
+        font-size: 52px;
     }
 
     .train-data {
         width: auto;
-        max-width: 900px;
-        padding: 32px;
-        margin-left: 0;
-    }
-
-    .train-data__row {
-        gap: 16px;
-        padding: 16px 18px;
+        margin-left: 16px;
+        margin-right: 16px;
+        margin-top: 30px;
     }
 
     .train-data__icon {
-        width: 44px;
-        height: 44px;
+        width: 34px;
+        height: 34px;
+        padding: 6px;
+    }
+
+    .train-data__label {
+        font-size: 15px;
     }
 
     .btn,
-    .create__prog,
-    .btn_start {
-        width: 300px;
-        height: 70px;
-        margin-left: 0;
-        margin-top: 40px;
-        font-size: 20px;
-        padding: 9px;
+    .btn_start,
+    .create__prog {
+        width: calc(100% - 32px);
+        max-width: 320px;
+        margin-left: 16px;
+    }
+
+    /* если кнопки шли в ряд — на узком экране ставим в колонку */
+    .finish_btns {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .current-workout__value {
+        font-size: 44px;
     }
 }
