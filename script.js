@@ -95,7 +95,7 @@ if (finishBtn) {
                 "&time=" + (min * 60 + sec) +
                 "&calories=" + cal +
                 "&weight=" + w
-        }, 2000);
+        }, 4000);
     });
 }
 
